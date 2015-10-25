@@ -6,4 +6,5 @@ It displays a simple interactive marker in rviz (on topic: `/euler/updates`).
 3. Modify the `MainWindow` class to update the orientation of frame1+2 (adding Euler angles)
 and frame1*2 (correctly composing orientations by quaternion multiplication).
 4. Analyse when orientations of frame1+2 and frame1*2 are identical.
-5. Create a copy of `main.cpp` and `MainWindow` to display the same orientation with two different Euler angles. Interlink the corresponding instances of `RotationControl`.
+5. Implement Quaternion slerp to perform interpolation between frame1 and frame2. To this end, clone and modify `main.cpp` and `MainWindow`, such that only two `RotationControl` instances are used. The interpolation should be performed continously, e.g. using a [QThread](http://doc.qt.io/qt-4.8/qthread.html).
+6. Create a copy of `main.cpp` and `MainWindow` to display the same orientation with two different Euler angles. Interlink the corresponding instances of `RotationControl`.
