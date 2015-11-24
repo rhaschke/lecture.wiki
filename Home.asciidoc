@@ -1,2 +1,0 @@
-This repository contains software examples and assignments for my lecture Autonomous Grasping.
-
