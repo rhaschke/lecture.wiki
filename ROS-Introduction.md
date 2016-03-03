@@ -1,4 +1,4 @@
-* ROS: Robot Operating System
+# ROS: Robot Operating System
 - middleware, i.e. inter-process communication
 - hardware abstraction for robots
 - message definitions (for RPC)
@@ -6,7 +6,7 @@
 - collection of open-source software packages
 - multi language: C++, Python, Java
 
-** middleware concepts
+## middleware concepts
 - topics (publish - subscribe)
 - services (remote procedure calls)
 - nodes: logical computing components, several per process possible
@@ -14,66 +14,64 @@
 - remapping: renaming of nodes, topics, etc.
 - central parameter storage
 
-** further reading
+## further reading
 - http://wiki.ros.org/
-- [[http://www.clearpathrobotics.com/guides/ros/][Clearpath Tutorials]]
+- [Clearpath Tutorials](http://www.clearpathrobotics.com/guides/ros/)
 
-** catkin build system
+## catkin build system
 - extends cmake to facilitate package management
   dependencies, installation to standard locations
-- catkin_make, catkin_make_isolated, *[[https://catkin-tools.readthedocs.org/en/latest][catkin tools]]*
-- hierarchical stacking of workspaces
-  /opt/ros/indigo
-    /vol/nirobots/ros/indigo
-      /homes/juser/ros
-  - load config with source <base dir>/setup.bash
+- [catkin_make](http://wiki.ros.org/catkin/commands/catkin_make), catkin_make_isolated, *[catkin tools](https://catkin-tools.readthedocs.org/en/latest)*
+- hierarchical stacking of workspaces: `/opt/ros/indigo` -> `/vol/nirobots/ros/indigo` -> `/homes/juser/ros`
+  - load config with: `source <base dir>/setup.bash`
 - workspace structure
   - src/
   - build/
   - devel/
     - setup.bash
 
-** catkin tools
-#+BEGIN_EXAMPLE
+## catkin tools
+``` bash
 mkdir ~/ros
 cd ~/ros
 source /opt/ros/indigo/setup.bash
-[[https://catkin-tools.readthedocs.org/en/latest/verbs/catkin_config.html][catkin config --init]]
+catkin config --init
 mkdir src
 cd src
-[[https://catkin-tools.readthedocs.org/en/latest/verbs/catkin_create.html][catkin create pkg lecture]]
+catkin create pkg lecture
 git clone https://github.com/rhaschke/lecture
 cd lecture
 catkin build
-#+END_EXAMPLE
+```
+For more details on [`catkin config`](https://catkin-tools.readthedocs.org/en/latest/verbs/catkin_config.html) and [`catkin create pkg`](https://catkin-tools.readthedocs.org/en/latest/verbs/catkin_create.html) follow the links.
 
-** package structure
+## package structure
 - package.xml
   - defines folder as a ROS package
   - defines dependencies: build, test, run
   - author, license, package information
 - CMakeLists.txt
 
-** example ros session
-#+BEGIN_EXAMPLE
+## example ros session
+``` bash
 source ~/ros/devel/setup.bash
 roscore &
 rostopic pub -r 1 chatter std_msgs/String "Hello World" &
 rostopic echo chatter
-#+END_EXAMPLE
+```
 
 Inspect ros universe:
-#+BEGIN_EXAMPLE
+``` bash
 rosnode list
 rostopic list
 rosservice list
 rosmsg list
 
 rqt_graph
-#+END_EXAMPLE
+```
 
-[[http://wiki.ros.org/Remapping%20Arguments][Remapping arguments]]
-#+BEGIN_EXAMPLE
+[Remapping arguments](http://wiki.ros.org/Remapping%20Arguments)
+``` bash
 rosrun roscpp_tutorials talker chatter:=foobar
 rosrun roscpp_tutorials listener chatter:=foobar
-#+END_EXAMPLE
+```
