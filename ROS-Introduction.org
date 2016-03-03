@@ -16,7 +16,7 @@
 
 ** further reading
 - http://wiki.ros.org/
-- [[https://support.clearpathrobotics.com/hc/en-us/categories/200165835-ROS][Clearpath Tutorials]]
+- [[http://www.clearpathrobotics.com/guides/ros/][Clearpath Tutorials]]
 
 ** catkin build system
 - extends cmake to facilitate package management
