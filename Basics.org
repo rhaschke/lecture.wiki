@@ -1,0 +1,246 @@
+* Project Management
+** Motivation
+- organize your work in a project
+  - define tasks
+  - define milestones
+  - track bugs
+- documentation: wiki
+  - specifications
+  - development history
+- http://www.redmine.org/
+
+** CITEC redmine
+- https://projects.cit-ec.uni-bielefeld.de
+- [[https://projects.cit-ec.uni-bielefeld.de/projects/isy-2016-a2][Online Collision Avoidance]]
+- [[https://projects.cit-ec.uni-bielefeld.de/projects/isy-2016-a3][Tactile-Servoing Control for Cap Opening]]
+- accessible from with Uni Bielefeld only
+- use VPN ([[http://wiki.techfak.net/vpn][TechFak]] or [[http://wiki.fachschaft.techfak.uni-bielefeld.de/N%C3%BCtzliches/UNI-Internet#vpnc4linux][HRZ]]) to connect from outside
+
+** Configuring a project: Settings
+- Overview: describe your project to the world
+- Modules: choose redmine modules to be used
+- Members: project members and their roles
+- Versions: define target versions / milestones for your project \\
+  issues can be associated to those milestones
+- Issue categories and associated assignees
+- Repositories: create git or subversion repo(s) hosted by redmine \\
+  permissions are derived from project permissions
+  - reporter can read
+  - developer can read + write
+  - manager can configure redmine
+  - coordinate can create sub projects
+
+** Creating issues: New issue
+- Choose the type: bug, feature, meeting, task, to-do, etc.
+- Specify the Subject
+- Describe the issue
+- Choose Status, Priority, Assignee
+- Assign parent task
+- Define deadline and estimated workload
+
+** Project Managment
+- [[https://code.cor-lab.org/projects/rsb/activity][Activity]]: monitor project development history
+- [[https://code.cor-lab.org/projects/rsb/roadmap][Roadmap]]: list issues sorted by associated version / milestone
+- [[https://code.cor-lab.org/projects/rsb/issues][Issues]]: list issues in table view
+- [[https://code.cor-lab.org/projects/rsb/issues/gantt][Gantt]]: list issues in calender view, grouped by milestones
+- News: announce new, latest ones will show up on overview page
+- Wiki
+- Repository
+
+* Integrated Development Environments -- IDEs
+** Requirements
+*** code handling
+:PROPERTIES:
+:BEAMER_env: block
+:BEAMER_col: 0.45
+
+:END:
+- syntax highlighting
+- code completion \\
+  (context-sepcific)
+- code navigation
+  - finding files
+  - finding definitions
+  - folding
+- version control
+
+*** development
+:PROPERTIES:
+:BEAMER_env: block
+:BEAMER_col: 0.45
+:END:
+- project config management
+- compiling from editor
+  - navigation to errors
+  - online syntax checking
+- integrated debugging
+  - set + visualize breakpoints
+  - evaluate expressions
+- code coverage analysis
+- profiling
+** Options
+:PROPERTIES:
+:BEAMER_col: 0.4
+:END:
+#+ATTR_BEAMER: :overlay +-
+- kate
+- qtcreator
+- geany
+- NetBeans
+- eclipse
+- emacs cedet+ecb
+- vim / gvim
+
+** Comparison
+|-----------------+------+-----------+-------+-------+------|
+|                 | kate | qtCreator | geany | emacs | gvim |
+|-----------------+------+-----------+-------+-------+------|
+| highlighting    | x    | x         | x     | x     | x    |
+| completion      |      | x         | (x)   | p     | p    |
+| file browser    | x    | x         | x     | p     | p    |
+| methods browser |      | x         | x     | p     | p    |
+| folding         | x    | x         | x     | p     | p    |
+| refactoring     |      | x         |       |       | p    |
+|-----------------+------+-----------+-------+-------+------|
+| project mgmt    |      | x         | x     | p     | ?    |
+| version control |      | x         | p     | p     | p    |
+|-----------------+------+-----------+-------+-------+------|
+| compilation     |      | x         | x     | x     | p    |
+| syntax check    |      | x         |       | p     |      |
+|-----------------+------+-----------+-------+-------+------|
+| debugging       |      | x         | p     | x     | p    |
+|-----------------+------+-----------+-------+-------+------|
+
+** Suggestions
+- C/C++: *qtcreator* or [[https://www.jetbrains.com/pycharm][clion]] \\
+  qtcreator supports Qt signals+slots
+- python: [[https://www.jetbrains.com/pycharm][pycharm]]
+- Java: eclipse or [[https://www.jetbrains.com/idea][IntelliJ IDEA]]
+** QtCreator
+- sessions allow grouping of interrelated projects
+- project configuration
+  - define build configurations (release, debug, etc)
+  - define executables
+  - set environment variables
+  - define coding style
+- monitoring tabs: issues, search, compile
+*** Techfak setup: use =/vol/qt/Tools/QtCreator4.1/bin/qtcreator=
+- =mkdir ~/bin=
+- =cd ~/bin=
+- =ln -s /vol/qt/Tools/QtCreator4.1/bin/qtcreator .=
+- edit your =~/.bashrc= to add =$HOME/bin= to your =PATH=
+- =export PATH=$HOME/bin:$PATH=
+
+** Sanetizers
+- accessing bad pointers or stack addresses
+  - leads to unpredictable behaviour
+  - often will crash your program
+- check validity of pointer + stack addresses
+  - valgrind: external tool, monitoring all memory allocation + deallocation
+    nicely integrated in QtCreator, *but slow*
+  -  [[https://github.com/google/sanitizers/wiki][AddressSanetizer]]
+     - augments code during compilation, much faster
+     - -DCMAKE_CXX_FLAGS="-fsanitize=address -fno-omit-frame-pointer -O1"
+     - disable leak detection: =export ASAN_OPTIONS=detect_leaks=0=
+     - augment existing binaries: =export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libasan.so.2=
+
+* CMake
+** Overview
+- meta-make system
+- creates build config for make, Visual Studio, Eclipse, etc. \\
+  (cross-plattform)
+- CMakeLists.txt \rightarrow cmake \rightarrow CMakeCache.txt + Makefiles
+- powerful scripting language
+  - to locate libraries,
+  - configure your project
+  - catkin (from ROS) builds on top
+
+** Typical CMakeLists.txt
+#+BEGIN_SRC cmake
+cmake_minimum_required (VERSION 3.2)
+project (<name> VERSION 0.1 LANGUAGES CXX)
+
+include_directories(src/include)
+find_package(Qt5 REQUIRED COMPONENTS Widgets)
+
+add_library(lib${PROJECT_NAME} foo1.cpp foo2.cpp)
+add_executable(${PROJECT_NAME} main.cpp bar.cpp)
+target_link_libraries(${PROJECT_NAME} lib${PROJECT_NAME})
+
+enable_testing()
+add_subdirectory(test)
+add_test(testMaster toDo)
+#+END_SRC
+
+** Resources
+- [[http://www.slideshare.net/DanielPfeifer1/cmake-48475415][CMake -- Introduction and best practices]]
+- [[https://cmake.org/cmake-tutorial/][Tutorial]]
+- [[https://cmake.org/cmake/help/v3.2/index.html][Documentation]]
+* vdemo
+** Motivation
+- start, stop, monitor, inspect processes \\
+  ... in a multi-machine environment \\
+  ... from a central place
+- common interface to start / stop components
+- =shell= + =tcltk= based scripting
+- one =ssh= connection to each host machine
+  - remote shell invocation
+  - launching X windows on local or remote machine
+- =screen= to hide/show processes
+
+** Example
+#+BEGIN_BEAMER
+\includegraphics[height=0.7\textheight]{pics/vdemo.png}
+#+END_BEAMER
+
+** example =component_script=
+
+#+BEGIN_SRC sh
+#!/bin/bash
+function component {
+   # switch on lights
+   dmxGui $ON --no-gui
+   read
+}
+
+function on_stop {
+   # switch off lights
+   dmxGui -c M0 --no-gui
+}
+
+source "$VDEMO_root/vdemo_standard_component_suffix.sh"
+#+END_SRC
+
+** [[https://code.cor-lab.org/projects/vdemo/wiki#Component-Functions][component script functions]]
+- =component=: start a component
+- =stop_component=
+- =on_stop=: called after stopping
+- [[https://code.cor-lab.org/projects/vdemo/wiki#on_check][=on_check=]] alive test
+  - return 0 (success)
+
+** master demo script
+#+BEGIN_SRC sh
+export VDEMO_demoRoot="${BASH_SOURCE[0]%/*}"
+...
+export VDEMO_components="\
+gefen_matrix,$basepc,-v CFG=$cfgdir/$DEMO_CFG/gefen.conf -L 0 -n:\
+$(SPREAD_COMPONENTS $basepc $armpc $handpc $visionpc):\
+$(XCF_COMPONENTS $MEDIATOR):\
+$SPEECH_COMPONENTS:\
+hardware:\
+$ROSCORE_COMPONENTS:\
+$MOTORHAND_COMPONENTS:"
+#+END_SRC
+
+** folder layout of [[http://projects.cit-ec.uni-bielefeld.de/git/agni-grasplab.ni-system-start.git][ni-system-start]] 
+- [[https://projects.cit-ec.uni-bielefeld.de/projects/agni-grasplab/repository/revisions/master/entry/README.md][README.md]]
+- generic
+  - vdemo
+    - components
+  - hsm
+  - python
+  - server
+  - postures
+- demo
+  - vdemo
+    - components
