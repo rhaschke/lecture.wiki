@@ -11,8 +11,6 @@
 
 ** CITEC redmine
 - https://projects.cit-ec.uni-bielefeld.de
-- [[https://projects.cit-ec.uni-bielefeld.de/projects/isy-2016-a2][Online Collision Avoidance]]
-- [[https://projects.cit-ec.uni-bielefeld.de/projects/isy-2016-a3][Tactile-Servoing Control for Cap Opening]]
 - accessible from with Uni Bielefeld only
 - use VPN ([[http://wiki.techfak.net/vpn][TechFak]] or [[http://wiki.fachschaft.techfak.uni-bielefeld.de/N%C3%BCtzliches/UNI-Internet#vpnc4linux][HRZ]]) to connect from outside
 
