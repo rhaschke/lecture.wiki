@@ -7,3 +7,4 @@ This repository contains software examples and assignments for my lecture Autono
 4. [[Jacobian + FK implementation]]
 5. [[Control Basis Framework]]
 6. [[MoveIt]]
+7. [[MoveIt Task Constructor]]

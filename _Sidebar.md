@@ -6,3 +6,4 @@
 4. [[Jacobian + FK|Jacobian + FK implementation]]
 5. [[CBF|Control Basis Framework]]
 6. [[MoveIt]]
+7. [[MoveIt Task Constructor]]
