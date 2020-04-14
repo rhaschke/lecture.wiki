@@ -1,5 +1,6 @@
 0. [[Basics]]
 0. [[ROS Introduction]]
+1. [[Frames in rviz]]
 1. [[Euler Viewer]]
 2. [[SCARA robot|SCARA robot description]]
 3. [[KDL IK|KDL inverse kinematics]]
