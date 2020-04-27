@@ -83,6 +83,7 @@
 #+ATTR_BEAMER: :overlay +-
 - kate
 - qtcreator
+- Visual Studio code
 - geany
 - NetBeans
 - eclipse
@@ -91,7 +92,7 @@
 
 ** Comparison
 |-----------------+------+-----------+-------+-------+------|
-|                 | kate | qtCreator | geany | emacs | gvim |
+|                 | kate | qtcreator | geany | emacs | gvim |
 |-----------------+------+-----------+-------+-------+------|
 | highlighting    | x    | x         | x     | x     | x    |
 | completion      |      | x         | (x)   | p     | p    |
@@ -110,8 +111,9 @@
 |-----------------+------+-----------+-------+-------+------|
 
 ** Suggestions
-- C/C++: *qtcreator* or [[https://www.jetbrains.com/pycharm][clion]] \\
-  qtcreator supports Qt signals+slots
+- C/C++: *[[https://code.visualstudio.com][Visual Studio code]]*, *[[https://www.qt.io/download-open-source][qtcreator]]*, or [[https://www.jetbrains.com/pycharm][clion]] \\
+  Code is highly customizable via a multitude of plugins. \\
+  qtcreator is slightly faster the Code and natively supports Qt's signals+slots. \\
 - python: [[https://www.jetbrains.com/pycharm][pycharm]]
 - Java: eclipse or [[https://www.jetbrains.com/idea][IntelliJ IDEA]]
 ** QtCreator
@@ -122,12 +124,6 @@
   - set environment variables
   - define coding style
 - monitoring tabs: issues, search, compile
-*** Techfak setup: use =/vol/qt/Tools/QtCreator4.1/bin/qtcreator=
-- =mkdir ~/bin=
-- =cd ~/bin=
-- =ln -s /vol/qt/Tools/QtCreator4.1/bin/qtcreator .=
-- edit your =~/.bashrc= to add =$HOME/bin= to your =PATH=
-- =export PATH=$HOME/bin:$PATH=
 
 ** Sanetizers
 - accessing bad pointers or stack addresses
@@ -230,7 +226,7 @@ $ROSCORE_COMPONENTS:\
 $MOTORHAND_COMPONENTS:"
 #+END_SRC
 
-** folder layout of [[http://projects.cit-ec.uni-bielefeld.de/git/agni-grasplab.ni-system-start.git][ni-system-start]] 
+** folder layout of [[http://projects.cit-ec.uni-bielefeld.de/git/agni-grasplab.ni-system-start.git][ni-system-start]]
 - [[https://projects.cit-ec.uni-bielefeld.de/projects/agni-grasplab/repository/revisions/master/entry/README.md][README.md]]
 - generic
   - vdemo
