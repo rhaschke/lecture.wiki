@@ -5,6 +5,7 @@
 - package management system, tailored towards development
 - collection of open-source software packages
 - multi language: C++, Python, Java
+- [multi platform](http://wiki.ros.org/melodic/Installation): (Ubuntu Linux), [[Windows 10|WSL-install]], OSX
 
 ## middleware concepts
 - topics (publish - subscribe)
