@@ -5,8 +5,8 @@ sudo apt install ros-melodic-moveit ros-melodic-moveit-resources ros-melodic-tf2
 
 # I. Relative Transforms
 
-Consider an object $O$ was grasped by a robot at time $t = 0$. At this time, the robot’s hand is located at $T_h^w(0)$ and the object is located at $T_o^w(0)$. Both transforms are specified w.r.t. the world frame $w$.
-At time $t$ the robot hand moved to another pose $T_h^w(t)$. Assuming that the object didn't move relative to the hand, what is the new pose of the object (w.r.t. to the world) at time $t$? Derive an expression involving the known transforms.
+Consider an object $`O`$ was grasped by a robot at time $`t = 0`$. At this time, the robot’s hand is located at $`T_h^w(0)`$ and the object is located at $`T_o^w(0)`$. Both transforms are specified w.r.t. the world frame $`w`$.
+At time $`t`$ the robot hand moved to another pose $`T_h^w(t)`$. Assuming that the object didn't move relative to the hand, what is the new pose of the object (w.r.t. to the world) at time $`t`$? Derive an expression involving the known transforms.
 
 # II. TF inspection
 
