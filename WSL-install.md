@@ -22,7 +22,7 @@ The Windows Subsystem for Linux (WSL) is a compatibility layer which allows to r
 
 	Finally, launch `VcXsrv` from the start menu. You can keep all default settings except `Native opengl`, which needs to be disabled.
 	Otherwise applications such as rviz will not run as expected.
-	[[vcxsrv.png]]
+	![screen shot vcxsrv](vcxsrv.png)
 
 2. Follow the [standard instructions to install ROS](http://wiki.ros.org/melodic/Installation/Ubuntu) in your Ubuntu subsystem:
 	```

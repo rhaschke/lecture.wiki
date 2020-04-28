@@ -16,15 +16,20 @@
 - central parameter storage
 
 ## further reading
-- http://wiki.ros.org/
+- http://wiki.ros.org
 - [Clearpath Tutorials](http://www.clearpathrobotics.com/guides/ros/)
 
 ## catkin build system
 - extends cmake to facilitate package management
   dependencies, installation to standard locations
-- [catkin_make](http://wiki.ros.org/catkin/commands/catkin_make), catkin_make_isolated, *[catkin tools](https://catkin-tools.readthedocs.org/en/latest)*
-- hierarchical stacking of workspaces: `/opt/ros/indigo` -> `/vol/nirobots/ros/indigo` -> `/homes/juser/ros`
-  - load config with: `source <base dir>/setup.bash`
+- [catkin_make](http://wiki.ros.org/catkin/commands/catkin_make), catkin_make_isolated, **[catkin tools](https://catkin-tools.readthedocs.org/en/latest)**
+- hierarchical stacking of workspaces:
+  ```
+  /opt/ros/melodic
+   ⮤ /vol/famula/stable/ros/melodic
+      ⮤ /homes/juser/ros
+  ```
+  load config with: `source <workspace dir>/setup.bash`
 - workspace structure
   - src/
   - build/

@@ -11,7 +11,7 @@ rosrun rviz rviz
 ```
 
 ### 3. Add new displays, namely `TF` and `Static Transform Publisher`
-[[rviz-frames.png]]
+![rviz screenshot](rviz-frames.png)
 
 Using several transform publishers, build up a transformation tree like this:
 ```
