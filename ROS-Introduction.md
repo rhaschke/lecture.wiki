@@ -36,28 +36,38 @@
   - devel/
     - setup.bash
 
-## catkin_make / catkin_make_isolated
+## catkin_make_isolated
 ``` bash
+# create your catkin workspace
 mkdir -p ~/ros/src
 cd ~/ros/src
-source /opt/ros/*/setup.bash
+source /opt/ros/*/setup.bash # source your underlay workspace
 catkin_init_workspace
+
+# clone lecture repository from github
 git clone https://github.com/rhaschke/lecture
+# catkin_make_isolated needs to run from root of your workspace
 cd ..
-catkin_make
+catkin_make_isolated
 ```
 
 ## catkin tools
 ``` bash
+# install catkin tools (if not yet available)
+sudo apt install python-catkin-tools
+
+# create your catkin workspace
 mkdir ~/ros
 cd ~/ros
-source /opt/ros/*/setup.bash
-catkin config --init
+# catkin tools can remember your underlay workspace:
+catkin config --extend /opt/ros/melodic/setup.bash
 mkdir src
 cd src
-# catkin create pkg lecture
-# or clone from repository
+
+# clone lecture repository from github
 git clone https://github.com/rhaschke/lecture
+
+# catkin can build from any folder in your workspace
 cd lecture
 catkin build
 ```

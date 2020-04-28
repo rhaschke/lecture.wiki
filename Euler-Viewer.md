@@ -1,7 +1,7 @@
-The application [`euler`](../blob/master/src/MainWindow.cpp) allows to inspect Euler angles and quaternions of rotations.
+The application [`euler`](../tree/master/src/euler) allows to inspect Euler angles and quaternions of rotations.
 It displays a simple interactive marker in rviz (on topic: `/euler/updates`).
 
-* Download and compile the `lecture` repository as explained [here](ROS-Introduction).
+* Download and compile the `lecture` repository as explained [here](ROS-Introduction#catkin-tools).
 * Source your `devel space`: `source ~/ros/devel/setup.bash`.
 * Launch `rviz` and the `euler` binary: `roslaunch lecture euler.launch`.
 * Ensure that the `fixed frame` of `rviz` is set to `world` (instead of `map` which is the default usually).
