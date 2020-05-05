@@ -60,7 +60,7 @@ sudo apt install python-catkin-tools
 mkdir ~/ros
 cd ~/ros
 # catkin tools can remember your underlay workspace:
-catkin config --extend /opt/ros/melodic/setup.bash
+catkin config --extend /opt/ros/melodic
 mkdir src
 cd src
 
