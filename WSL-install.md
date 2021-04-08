@@ -37,17 +37,17 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	**Note:** You will also need to [open your firewall for `VcXsrv`](https://github.com/cascadium/wsl-windows-toolbar-launcher#firewall-rules) to accept connections from the WSL2 network.
 	![screen shot vcxsrv](vcxsrv.png)
 
-1. Follow the [standard instructions to install ROS](http://wiki.ros.org/melodic/Installation/Ubuntu) in your Ubuntu subsystem:
+1. Follow the [standard instructions to install ROS](http://wiki.ros.org/noetic/Installation/Ubuntu) in your Ubuntu subsystem:
 	```
 	sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 	sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
 	sudo apt update
-	sudo apt install ros-melodic-desktop
+	sudo apt install ros-noetic-desktop
 	sudo rosdep init
 	rosdep update
 	```
 
 1. Configure your `.bashrc` to source the ROS environment by default:
 	```
-	echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc
+	echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
 	```

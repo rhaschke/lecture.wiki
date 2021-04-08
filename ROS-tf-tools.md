@@ -1,6 +1,6 @@
 As a prerequisite for the following tasks, install some more ROS packages:
 ```bash
-sudo apt install ros-melodic-moveit ros-melodic-moveit-resources ros-melodic-tf2-tools ros-melodic-agni-tf-tools
+sudo apt install ros-noetic-moveit ros-noetic-moveit-resources ros-noetic-tf2-tools ros-noetic-agni-tf-tools
 ```
 
 # I. Relative Transforms

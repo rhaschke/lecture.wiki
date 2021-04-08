@@ -5,7 +5,7 @@
 - package management system, tailored towards development
 - collection of open-source software packages
 - multi language: C++, Python, Java
-- [multi platform](http://wiki.ros.org/melodic/Installation): (Ubuntu Linux), [[Windows 10|WSL-install]], OSX
+- [multi platform](http://wiki.ros.org/noetic/Installation): (Ubuntu Linux), [[Windows 10|WSL-install]], OSX
 
 ## middleware concepts
 - topics (publish - subscribe)
@@ -25,8 +25,8 @@
 - [catkin_make](http://wiki.ros.org/catkin/commands/catkin_make), catkin_make_isolated, **[catkin tools](https://catkin-tools.readthedocs.org/en/latest)**
 - hierarchical stacking of workspaces:
   ```
-  /opt/ros/melodic
-   ⮤ /vol/famula/stable/ros/melodic
+  /opt/ros/noetic
+   ⮤ /vol/famula/stable/ros/noetic
       ⮤ /homes/juser/ros
   ```
   load config with: `source <workspace dir>/setup.bash`
@@ -60,7 +60,7 @@ sudo apt install python-catkin-tools
 mkdir ~/ros
 cd ~/ros
 # catkin tools can remember your underlay workspace:
-catkin config --extend /opt/ros/melodic
+catkin config --extend /opt/ros/noetic
 mkdir src
 cd src
 
