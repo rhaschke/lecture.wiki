@@ -7,7 +7,7 @@ The following instructions are based on this [blog post](https://jack-kawell.com
 
 The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows to run Linux within Windows 10.
 
-1. Follow the instructions on [this page](https://www.omgubuntu.co.uk/how-to-install-wsl2-on-windows-10) to install WSL2. Note that there are different commands to execute for different versions of Windows 10 (1903/1909 vs. 2004). Please read the instructions carefully.  The [official install instructions](https://docs.microsoft.com/de-de/windows/wsl/install-win10) seem to be outdated.
+1. Follow the instructions on [this page](https://www.omgubuntu.co.uk/how-to-install-wsl2-on-windows-10) to install WSL2 and Ubuntu Focal therein. Note that there are different commands to execute for different versions of Windows 10 (1903/1909 vs. 2004). Please read the instructions carefully.  The [official install instructions](https://docs.microsoft.com/de-de/windows/wsl/install-win10) seem to be outdated.
 
 1. To run GUI applications, you need to install and start an X server on Windows. Most people suggest [`VcXsrc`](https://sourceforge.net/projects/vcxsrv/).
 
