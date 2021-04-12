@@ -29,6 +29,8 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
 	sudo apt update
 	sudo apt install ros-noetic-desktop ros-noetic-agni-tf-tools
+
+	sudo apt install python3-rosdep
 	sudo rosdep init
 	rosdep update
 	```
