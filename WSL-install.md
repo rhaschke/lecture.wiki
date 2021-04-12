@@ -18,6 +18,7 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	echo "export LIBGL_ALWAYS_INDIRECT=0" >> ~/.bashrc  # required for OpenGL apps like rviz
 	```
 
+	Note that you can paste stuff from the clipboard into a Linux terminal via a right mouse button click.
 	Finally, launch `VcXsrv` from the start menu. You can keep all default settings except `Native opengl`, which needs to be disabled.
 	Otherwise applications such as rviz will not run as expected.  
 	**Note:** You will also need to [open your firewall for `VcXsrv`](https://github.com/cascadium/wsl-windows-toolbar-launcher#firewall-rules) to accept connections from the WSL2 network.
