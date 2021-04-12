@@ -7,21 +7,7 @@ The following instructions are based on this [blog post](https://jack-kawell.com
 
 The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows to run Linux within Windows 10.
 
-1. Follow these [official instructions to install WSL2](https://docs.microsoft.com/de-de/windows/wsl/install-win10): (in future it will be as easy as [`wsl --install`](https://devblogs.microsoft.com/commandline/the-windows-subsystem-for-linux-build-2020-summary/#wsl-install))
-	- In an _admin_ `PowerShell`, enable the WSL feature:
-
-		`Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux`
-	- This just enables WSL1. To also enable WSL2, also enable the `VirtualMachinePlatform` feature in the `PowerShell`:
-
-		`Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform`
-
-	- You then need to restart your machine to finish the WSL install.
-    - To set WSL2 as the default for all newly created Linux distros, execute the following command in a `PowerShell`:
-
-		`wsl --set-default-version 2`
-
-	- Install Ubuntu Linux from the [Microsoft store](https://www.microsoft.com/store/apps/9N9TNGVNDL3Q).
-	- [Initialize your newly installed Linux](https://docs.microsoft.com/en-us/windows/wsl/initialize-distro), launching a Linux cmd prompt.
+1. Follow the instructions on [this page](https://www.omgubuntu.co.uk/how-to-install-wsl2-on-windows-10) to install WSL2. Note that there are different commands to execute for different versions of Windows 10 (1903/1909 vs. 2004). Please read the instructions carefully.  The [official install instructions](https://docs.microsoft.com/de-de/windows/wsl/install-win10) seem to be outdated.
 
 1. To run GUI applications, you need to install and start an X server on Windows. Most people suggest [`VcXsrc`](https://sourceforge.net/projects/vcxsrv/).
 
