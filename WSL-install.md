@@ -14,7 +14,7 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	To direct WSL applications to your server, configure the `DISPLAY` variable in your `.bashrc` to point to the WSL nameserver:
 
 	```bash
-	echo "export DISPLAY=:0" >> ~/.bashrc
+	echo "export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0" >> ~/.bashrc
 	echo "export LIBGL_ALWAYS_INDIRECT=0" >> ~/.bashrc  # required for OpenGL apps like rviz
 	```
 
