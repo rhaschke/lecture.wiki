@@ -14,7 +14,7 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	To direct WSL applications to your server, configure the `DISPLAY` variable in your `.bashrc` to point to the WSL nameserver:
 
 	```bash
-	echo "export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0" >> ~/.bashrc
+	echo "export DISPLAY=:0" >> ~/.bashrc
 	echo "export LIBGL_ALWAYS_INDIRECT=0" >> ~/.bashrc  # required for OpenGL apps like rviz
 	```
 
@@ -28,7 +28,7 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 	sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
 	sudo apt update
-	sudo apt install ros-noetic-desktop
+	sudo apt install ros-noetic-desktop ros-noetic-agni-tf-tools
 	sudo rosdep init
 	rosdep update
 	```
