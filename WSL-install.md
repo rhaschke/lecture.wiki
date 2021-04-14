@@ -7,7 +7,7 @@ The following instructions are based on this [blog post](https://jack-kawell.com
 
 The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows to run Linux within Windows 10.
 
-1. Follow the instructions on [this page](https://www.omgubuntu.co.uk/how-to-install-wsl2-on-windows-10) to install WSL2 and Ubuntu 20.04 (Focal) therein. Note that there are different commands to execute for different versions of Windows 10 (1903/1909 vs. 2004). Please read the instructions carefully.  The [official install instructions](https://docs.microsoft.com/de-de/windows/wsl/install-win10) seem to be outdated.
+1. Follow the instructions on [this page](https://www.omgubuntu.co.uk/how-to-install-wsl2-on-windows-10) to install WSL2 and Ubuntu 20.04 (Focal) therein. Note that there are different commands to execute for different versions of Windows 10 (1903/1909 vs. 2004). Please read the instructions carefully.  You can also follow the [official install instructions](https://docs.microsoft.com/de-de/windows/wsl/install-win10) but skip the first section on insider build...
 
 1. To run GUI applications, you need to install and start an X server on Windows. Most people suggest [`VcXsrc`](https://sourceforge.net/projects/vcxsrv/).
 
@@ -25,7 +25,7 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	![screen shot vcxsrv](vcxsrv.png)
 
 1. Follow the [standard instructions to install ROS](http://wiki.ros.org/noetic/Installation/Ubuntu) in your Ubuntu subsystem:
-	```
+	```sh
 	sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 	sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
 	sudo apt update
@@ -37,6 +37,15 @@ The Windows Subsystem for Linux (WSL2) is a thin virtual machine, which allows t
 	```
 
 1. Configure your `.bashrc` to source the ROS environment by default:
-	```
+	```sh
 	echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+	```
+
+1. Test your X11 installation:
+	```sh
+	sudo apt install xterm
+	xterm &  # This should open a terminal in a new window
+	
+	roscore &  # This just outputs some logs in the console
+	rviz  # This should open a visualization window
 	```
