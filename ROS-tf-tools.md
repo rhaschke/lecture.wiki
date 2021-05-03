@@ -12,7 +12,7 @@ At time $`t`$ the robot hand moved to another pose $`T_h^w(t)`$. Assuming that t
 
 Using different terminals (always source the ROS environment!), launch the following:
 ```bash
-roslaunch moveit_resources test_environment.launch
+roslaunch moveit_resources_panda_moveit_config test_environment.launch
 rviz
 ```
 1. In [`rviz`](http://wiki.ros.org/rviz#Tutorials) add the displays `RobotModel` and `TF` and ensure that rviz’ `fixed frame` is set to the `base_link` of the robot (cf. `Global Options`).
