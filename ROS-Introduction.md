@@ -54,7 +54,7 @@ catkin_make_isolated
 ## catkin tools
 ``` bash
 # install catkin tools (if not yet available)
-sudo apt install python-catkin-tools
+sudo apt install python3-catkin-tools python3-osrf-pycommon
 
 # create your catkin workspace
 mkdir ~/ros
