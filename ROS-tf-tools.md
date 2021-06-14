@@ -19,7 +19,7 @@ rviz
 	By inspecting the TF tree, determine the kinematic structure of the robot, i.e. the chain of links.
 	What is the name of the end effector link?
 2. Determine the transform = pose of the end-effector frame w.r.t. the `base_link`.
-3. Modify rviz’ `fixed frame` and observe how the absolute poses of all links change
+3. Modify rviz’ `fixed frame` and observe how the absolute poses of all links change.  
 	They represent the transform from the currently chosen `fixed frame`.
 4. Determine the pose of the end-effector frame w.r.t. `link4`.
 5. Determine the pose of base link w.r.t. `link3`.
