@@ -15,14 +15,14 @@ Using different terminals (always source the ROS environment!), launch the follo
 roslaunch moveit_resources_panda_moveit_config test_environment.launch
 rviz
 ```
-1. In [`rviz`](http://wiki.ros.org/rviz#Tutorials) add the displays `RobotModel` and `TF` and ensure that rviz’ `fixed frame` is set to the `base_link` of the robot (cf. `Global Options`).
+1. In [`rviz`](http://wiki.ros.org/rviz#Tutorials) add the displays `RobotModel` and `TF` and ensure that rviz’ `fixed frame` is set to the `panda_link0` of the robot (cf. `Global Options`).
 	By inspecting the TF tree, determine the kinematic structure of the robot, i.e. the chain of links.
 	What is the name of the end effector link?
-2. Determine the transform = pose of the end-effector frame w.r.t. the `base_link`.
+2. Determine the transform = pose of the end-effector frame w.r.t. the `panda_link0`.
 3. Modify rviz’ `fixed frame` and observe how the absolute poses of all links change.  
 	They represent the transform from the currently chosen `fixed frame`.
 4. Determine the pose of the end-effector frame w.r.t. `link4`.
-5. Determine the pose of base link w.r.t. `link3`.
+5. Determine the pose of the base link w.r.t. `link3`.
 6. Using yet another ROS-enabled terminal, inspect the full TF tree by running `tf2_tools`:
 ```bash
 rosrun tf2_tools view_frames.py
@@ -34,10 +34,11 @@ Hand in the generated PDF.
 
 In `rviz`, add a `Static Transform Publisher` display.
 
-1. Place the (interactive) frame 20cm in front of the end-effector, with the same orientation as the robot's `base_link`. Figure out, how to do so, without manually entering values for the orientation.
-(You might want to disable some other TF link frames.)
+1. Place the (interactive) frame 20cm in front of the end-effector, with the same orientation as the robot's `panda_link0`.
+   Figure out, how to do so, without manually entering values for the orientation. (You might want to disable some other TF link frames to focus on the relevant ones.)  
+   Note: The `adapt transformation` checkbox will recompute the configured transformation when changing the `parent` link.
 2. What’s the corresponding relative transform from the end-effector to this frame? Publish this transform as `grasp frame`.
-3. Again inspect the TF tree (cf. I) and determine the global pose of the `grasp frame`, that is w.r.t. `base_link`.
+3. Again inspect the TF tree (cf. I) and determine the global pose of the `grasp frame`, that is w.r.t. `panda_link0`.
 
 # IV. Euler-angle singularities
 
