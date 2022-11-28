@@ -10,3 +10,4 @@ This repository contains software examples and assignments for my lecture Autono
 1. [[Control Basis Framework]]
 1. [[MoveIt]]
 1. [[MoveIt Task Constructor]]
+1. [[ROS-control]]
