@@ -8,16 +8,7 @@ Finally, Gazebo provides various editing tools to build robot models and environ
 # 1. Install `franka_gazebo`
 
 We continue to use the Franka robot arm. Franka provides a customized controller simulation attempting to mimic the real controller as close as possible.
-Unfortunately, installing via `apt-get install ros-noetic-franka-gazebo` doesn't (yet) work. So we need to install from source:
-
-```bash
-cd ~/catkin_ws/src  # Change to the src folder of your catkin workspace
-git clone https://github.com/frankaemika/franka_ros  # clone the git repo
-catkin build  # Build your workspace
-
-cd ..
-source devel/setup.bash  # Source your workspace
-```
+If not yet done, install Franka's Gazebo simulation package: `apt-get install ros-noetic-franka-gazebo`
 
 Eventually, we can launch Gazebo with the Panda robot as follows:
 ```bash
