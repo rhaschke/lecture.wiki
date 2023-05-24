@@ -4,7 +4,8 @@ Make use of `xacro` macros to generate the cylindrical link shapes.
 Use rviz, [joint_state_publisher](http://wiki.ros.org/joint_state_publisher), and [robot_state_publisher](http://wiki.ros.org/robot_state_publisher) to visualize your model interactively:
 ```
 roscore
+rosparam load myrobot.urdf robot_description  # load urdf as ROS parameter
+rosrun joint_state_publisher_gui joint_state_publisher_gui  # publish joint values
+rosrun robot_state_publisher robot_state_publisher  # publish TF frames for links
 rosrun rviz rviz
-rosrun joint_state_publisher_gui joint_state_publisher_gui
-rosrun robot_state_publisher robot_state_publisher
 ```
