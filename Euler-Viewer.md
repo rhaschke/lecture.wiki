@@ -1,13 +1,16 @@
 The application [`euler`](../tree/master/src/euler) allows to inspect Euler angles and quaternions of rotations.
-It displays a simple interactive marker in rviz (on topic: `/euler/updates`).
+It displays a simple [interactive marker in rviz](http://wiki.ros.org/rviz/Tutorials/Interactive%20Markers%3A%20Getting%20Started) (on topic: `/euler/updates`).
 
-* Download and compile the `lecture` repository as explained [here](ROS-Introduction#catkin-tools).
+* Download and compile the `lecture` repository as explained [here](ROS-Introduction#catkin-tools).  
+  Note that C++ is a compiled language. For changes to take any effect, you need to recompile the source code!
+  To this end, run `catkin build` in any of your ROS workspace folders. (You don't need to source setup.bash again.)
 * Source your `devel space`: `source ~/ros/devel/setup.bash`.
 * Launch `rviz` and the `euler` binary: `roslaunch lecture euler.launch`.
 * Ensure that the `fixed frame` of `rviz` is set to `world` (instead of `map` which is the default usually).
 
-1. Inspect the commits (e.g. using [`github`](../commits) or [`qgit`](https://packages.ubuntu.com/focal/qgit)) to learn about [creating interactive rviz markers](../commit/ad0ed25c25924bb15a2c27a3219d788014731ac4) and [interconnecting them to the app](../commit/104c86935015933091d5390f9f8b4776abcaeb13).
-2. [Augment the marker display](https://github.com/rhaschke/lecture/blob/master/src/euler/RotationControl.cpp#L124) with a frame (composed from three [arrows](http://wiki.ros.org/rviz/DisplayTypes/Marker)).
+1. Inspect the commits (e.g. using [`github`](../commits) or [`qgit`](https://packages.ubuntu.com/focal/qgit)) to learn about [creating interactive rviz markers](../commit/ad0ed25c25924bb15a2c27a3219d788014731ac4) and [interconnecting them to the app](../commit/104c86935015933091d5390f9f8b4776abcaeb13). There is also a [tutorial on interactive markers](http://wiki.ros.org/rviz/Tutorials/Interactive%20Markers%3A%20Writing%20a%20Simple%20Interactive%20Marker%20Server).  
+For a basic introduction to C++ consider one of the many tutorials on the web, for example [this one](https://cplusplus.com/doc/tutorial).
+2. [Augment the marker display](https://github.com/rhaschke/lecture/blob/master/src/euler/RotationControl.cpp#L132) with a frame (composed from three [arrows](http://wiki.ros.org/rviz/DisplayTypes/Marker)).
 3. Modify the `MainWindow` class to update the orientation of `frame1+2` (adding Euler angles)
 and `frame1*2` (correctly composing orientations by quaternion multiplication). To this end, [`connect`](https://doc.qt.io/qt-5/signalsandslots.html) the `valueChanged()` signal of `frame1` and `frame2` widgets to a new `slot` method that computes the corresponding results and updates the other widget's orientation values.
 4. Analyze and describe when orientations of `frame1+2` and `frame1*2` are identical.
