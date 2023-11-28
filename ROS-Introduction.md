@@ -25,8 +25,8 @@
 - [catkin_make](http://wiki.ros.org/catkin/commands/catkin_make), catkin_make_isolated, **[catkin tools](https://catkin-tools.readthedocs.org/en/latest)**
 - hierarchical stacking of workspaces:
   ```
-  /opt/ros/noetic
-   ⮤ /vol/famula/stable/ros/noetic
+  /opt/ros/<distro>
+   ⮤ /vol/famula/stable/ros/<distro>
       ⮤ /homes/juser/ros
   ```
   load config with: `source <workspace dir>/setup.bash`
@@ -60,7 +60,7 @@ sudo apt install python3-catkin-tools python3-osrf-pycommon
 mkdir ~/ros
 cd ~/ros
 # catkin tools can remember your underlay workspace:
-catkin config --extend /opt/ros/noetic
+catkin config --extend /opt/ros/<distro>
 mkdir src
 cd src
 

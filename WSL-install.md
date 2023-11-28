@@ -86,7 +86,7 @@ Note that there are [different install instructions for older versions of Window
 	sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 	curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
 	sudo apt update
-	sudo apt install ros-noetic-desktop ros-noetic-agni-tf-tools
+	sudo apt install ros-<distro>-desktop ros-<distro>-agni-tf-tools
 
 	sudo apt install python3-rosdep python3-catkin-tools
 	sudo rosdep init
@@ -95,7 +95,7 @@ Note that there are [different install instructions for older versions of Window
 
 1. Configure your `.bashrc` to source the ROS environment by default:
 	```sh
-	echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+	echo "source /opt/ros/<distro>/setup.bash" >> ~/.bashrc
 	```
 
 1. Test your installation:

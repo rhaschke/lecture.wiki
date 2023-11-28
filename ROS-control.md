@@ -1,10 +1,10 @@
 As a prerequisite for the following tasks, install the following ROS packages:
 ```bash
 sudo apt install -y \
-	ros-noetic-moveit \
-	ros-noetic-panda-moveit-config \
-	ros-noetic-franka-ros \
-	ros-noetic-plotjuggler-ros
+	ros-<distro>-moveit \
+	ros-<distro>-panda-moveit-config \
+	ros-<distro>-franka-ros \
+	ros-<distro>-plotjuggler-ros
 ```
 
 # References
