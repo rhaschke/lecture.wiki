@@ -4,7 +4,9 @@ sudo apt install -y \
 	ros-<distro>-moveit \
 	ros-<distro>-panda-moveit-config \
 	ros-<distro>-franka-ros \
-	ros-<distro>-plotjuggler-ros
+	ros-<distro>-plotjuggler-ros \
+        ros-<distro>-rqt-controller-manager \
+        ros-<distro>-rqt-joint-trajectory-controller \
 ```
 
 # References
