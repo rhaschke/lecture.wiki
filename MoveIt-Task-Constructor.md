@@ -2,7 +2,7 @@
 
 ### Build packages
 
-[Setup your catkin workspace](https://github.com/rhaschke/lecture/wiki/ROS-Introduction#catkin-tools) extending /opt/ros/<distro>:
+[Setup your catkin workspace](ROS2-Introduction#setup-your-ROS-workspace) extending /opt/ros/<distro>:
 ``` bash
 sudo apt-get install ros-<distro>-moveit ros-<distro>-moveit-resources
 catkin config --extend /opt/ros/<distro>

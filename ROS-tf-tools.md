@@ -12,9 +12,15 @@ At time $`t`$ the robot hand moved to another pose $`T_h^w(t)`$. Assuming that t
 
 Using different terminals (always source the ROS environment!), launch the following:
 ```bash
+# for ROS1
 roslaunch moveit_resources_panda_moveit_config test_environment.launch
 rviz
 ```
+```bash
+# for ROS2
+ros2 launch moveit_resources_panda_moveit_config demo.launch.py rviz_config:=none
+```
+
 1. In [`rviz`](http://wiki.ros.org/rviz#Tutorials) add the displays `RobotModel` and `TF` and ensure that rviz’ `fixed frame` is set to the `panda_link0` of the robot (cf. `Global Options`).
 	By inspecting the TF tree, determine the kinematic structure of the robot, i.e. the chain of links.
 	What is the name of the end effector link?
@@ -25,10 +31,16 @@ rviz
 5. Determine the pose of the base link w.r.t. `link3`.
 6. Using yet another ROS-enabled terminal, inspect the full TF tree by running `tf2_tools`:
 ```bash
+# for ROS1
 rosrun tf2_tools view_frames.py
-evince frames.pdf
+xdg-open frames.pdf
 ```
-Hand in the generated PDF.
+```bash
+# for ROS2
+ros2 run tf2_tools view_frames
+xdg-open frames.pdf
+```
+Submit the generated PDF.
 
 # III. TF tools
 
@@ -42,7 +54,7 @@ In `rviz`, add a `Static Transform Publisher` display.
 
 # IV. Euler-angle singularities
 
-Examine the smoothness/singularities of RPY and quaternion representations of rotations. To this end, manually rotate the frame of a `Static Transform Publisher` display and monitor the displayed Euler angles and quaternion components in rviz. Alternatively you can use [`rqt`](http://wiki.ros.org/rqt) and plot those values over time (listening to `/tf_static/transforms[*]/transform/rotation`[^1]).
+Examine the smoothness/singularities of RPY and quaternion representations of rotations. To this end, manually rotate the frame of a `Static Transform Publisher` display and monitor the displayed Euler angles and quaternion components in rviz. Alternatively you can use [`rqt`](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/About-RQt.html) and plot those values over time (listening to `/tf_static/transforms[*]/transform/rotation`[^1]).
 
 To rotate the interactive frame, hold `Ctrl` and move your mouse with the left button pressed. Alternatively, you can switch the `marker type` to `6DoF handles` and operate each axis separately.
 
